@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BFHL Tree Builder</title>
+</head>
+<body>
+
+<h2>Enter Node Data</h2>
+
+<textarea id="input" rows="5" cols="40">
+["A->B","A->C","B->D"]
+</textarea>
+
+<br><br>
+
+<button onclick="sendData()">Submit</button>
+
+<h3>Response:</h3>
+<pre id="output"></pre>
+
+<script>
+async function sendData() {
+  const output = document.getElementById("output");
+
+  try {
+    const input = document.getElementById("input").value;
+    const data = JSON.parse(input);
+
+    const response = await fetch("http://localhost:3000/bfhl", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ data })
+    });
+
+    if (!response.ok) {
+      throw new Error("Server error: " + response.status);
+    }
+
+    const result = await response.json();
+    output.textContent = JSON.stringify(result, null, 2);
+
+  } catch (err) {
+    output.textContent = "Error: " + err.message;
+    console.error(err);
+  }
+}
+</script>
+
+</body>
+</html>
